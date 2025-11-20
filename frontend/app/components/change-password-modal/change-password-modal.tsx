@@ -17,15 +17,14 @@ export default function ChangePasswordModal() {
     borderRadius: "40px",
     border: "1px solid rgba(255, 132, 164, 1)",
     width: "50%",
-    height: "50%",
+    height: "auto",
     boxShadow: "5px 10px 10px",
     display: "flex",
     flexDirection: "column",
-    justifyContent: "space-evenly",
     alignItems: "center",
     backgroundColor: "rgba(224, 205, 178, 1)",
-    position: 'absolute',
-    transform: 'translate(50%, 50%)'
+    position: "absolute",
+    transform: "translate(50%, 50%)",
   };
 
   const openButtonStyle = {
@@ -36,9 +35,9 @@ export default function ChangePasswordModal() {
 
   const closeButtonStyle = {
     display: "flex",
-    border: "none",
     padding: 0,
     borderRadius: "100px",
+    height: "100%",
   };
 
   const submitButtonStyle = {
@@ -49,7 +48,7 @@ export default function ChangePasswordModal() {
     font: "inherit",
     display: "flex",
     justifyContent: "flex-end",
-    margin: "10px"
+    margin: "10px",
   };
 
   return (
@@ -64,93 +63,131 @@ export default function ChangePasswordModal() {
         aria-describedby="Modal that allows user to change password"
       >
         <Box sx={modalStyle}>
-          <div style={{ width: "80%" }}>
-            <div style={{ transform: 'translate(75%, -40%) scale(50%)'}}>
-            {/* <div style={{ display: "flex", justifyContent: "flex-end" }}> */}
-              <Button sx={closeButtonStyle} onClick={handleClose}>
-                <img src="assets\icons\Close icon.svg" />
+          <div
+            style={{
+              width: "100%",
+              height: "10%",
+              display: "flex",
+              justifyContent: "flex-end",
+              marginTop: "2%",
+              marginRight: "2%",
+            }}
+          >
+            <Button sx={closeButtonStyle} onClick={handleClose}>
+              <img
+                style={{ height: "100%" }}
+                src="assets\icons\Close icon.svg"
+              />
+            </Button>
+          </div>
+          <form
+            style={{
+              height: "100%",
+              width: "80%",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-evenly",
+              margin: '10px'
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                margin: 0,
+                gap: "8px",
+                // width: "100%",
+              }}
+            >
+              <label
+                htmlFor="currentPass"
+                style={{ paddingLeft: "15px", fontSize: "calc(1vh + 1vw)" }}
+              >
+                Please enter current password:
+              </label>
+              <input
+                type="text"
+                name="currentPass"
+                style={{
+                  border: "1px solid rgba(255, 132, 164, 1)",
+                  borderRadius: "100px",
+                  backgroundColor: "white",
+                  // width: "100%",
+                  padding: "8px 12px",
+                  fontSize: "1vw",
+                  boxSizing: "border-box",
+                }}
+              />
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                margin: 0,
+                gap: "8px",
+              }}
+            >
+              <label
+                htmlFor="newPass"
+                style={{ paddingLeft: "15px", fontSize: "calc(1vh + 1vw)" }}
+              >
+                Please enter new password:
+              </label>
+              <input
+                type="text"
+                name="newPass"
+                style={{
+                  border: "1px solid rgba(255, 132, 164, 1)",
+                  borderRadius: "100px",
+                  backgroundColor: "white",
+                  width: "100%",
+                  height: "100%",
+                  padding: "8px 12px",
+                  boxSizing: "border-box",
+                  fontSize: "1vw",
+                }}
+              />
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                margin: 0,
+                gap: "8px",
+              }}
+            >
+              <label
+                htmlFor="reenterPass"
+                style={{ paddingLeft: "15px", fontSize: "calc(1vh + 1vw)" }}
+              >
+                Please re-enter new password:
+              </label>
+              <input
+                type="text"
+                name="reenterPass"
+                style={{
+                  border: "1px solid rgba(255, 132, 164, 1)",
+                  borderRadius: "100px",
+                  backgroundColor: "white",
+                  width: "100%",
+                  height: "100%",
+                  padding: "8px 12px",
+                  boxSizing: "border-box",
+                  fontSize: "calc(.5vw + 1vh)",
+                }}
+              />
+            </div>
+            <div style={{ display: "flex", justifyContent: "flex-end" }}>
+              <Button
+                variant="contained"
+                id="submit"
+                sx={submitButtonStyle}
+                onClick={handleSubmit}
+              >
+                Submit
               </Button>
             </div>
-            <form>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  margin: 0,
-                  gap: "8px",
-                }}
-              >
-                <label htmlFor="currentPass" style={{ paddingLeft: "15px" }}>
-                  Please enter current password:
-                </label>
-                <input
-                  type="text"
-                  name="currentPass"
-                  style={{
-                    border: "1px solid rgba(255, 132, 164, 1)",
-                    borderRadius: "100px",
-                    backgroundColor: "white",
-                    width: "100%",
-                    padding: "8px 12px",
-                    boxSizing: "border-box",
-                  }}
-                />
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  margin: 0,
-                  gap: "8px",
-                }}
-              >
-                <label htmlFor="newPass" style={{ paddingLeft: "15px" }}>
-                  Please enter new password:
-                </label>
-                <input
-                  type="text"
-                  name="newPass"
-                  style={{
-                    border: "1px solid rgba(255, 132, 164, 1)",
-                    borderRadius: "100px",
-                    backgroundColor: "white",
-                    width: "100%",
-                    padding: "8px 12px",
-                    boxSizing: "border-box",
-                  }}
-                />
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  margin: 0,
-                  gap: "8px",
-                }}
-              >
-                <label htmlFor="reenterPass" style={{ paddingLeft: "15px" }}>
-                  Please re-enter new password:
-                </label>
-                <input
-                  type="text"
-                  name="reenterPass"
-                  style={{
-                    border: "1px solid rgba(255, 132, 164, 1)",
-                    borderRadius: "100px",
-                    backgroundColor: "white",
-                    width: "100%",
-                    padding: "8px 12px",
-                    boxSizing: "border-box",
-                  }}
-                />
-              </div>
-              <div style={{ display: "flex", justifyContent: "flex-end" }}>
-                <Button variant="contained" id="submit" sx={submitButtonStyle} onClick={handleSubmit}>
-                  Submit
-                </Button>
-              </div>
-            </form>
-          </div>
+          </form>
         </Box>
       </Modal>
     </div>
