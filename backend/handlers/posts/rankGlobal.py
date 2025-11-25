@@ -4,7 +4,7 @@ from fastapi import FastAPI, HTTPException
 async def rank_global():
     
     try:
-        # Get all documents from 'pets' collection
+        # Get all documents from 'posts' collection
         docs = db.collection('posts').stream()
 
         # Convert documents to dictionary format
